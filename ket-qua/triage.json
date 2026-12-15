@@ -1,0 +1,202 @@
+[
+  {
+    "ep": "04-id-L1337-32",
+    "root_cause": "MDL",
+    "evidence": "V2 đổi ID trên Car track 1337 tại frame 32–32 dù vật đủ điểm (không rõ điểm, ) và không sát khoảng đứt -> lỗi tracker v2 (MDL)."
+  },
+  {
+    "ep": "03-id-L1262-51",
+    "root_cause": "LBL",
+    "evidence": "Đổi ID trên Car track 1262 tại frame 51–51 xuất hiện ở cả v1 và v2 (không rõ điểm, ) -> nghi lỗi tráo/đứt ID nhãn (LBL)."
+  },
+  {
+    "ep": "03-id-P20032-7",
+    "root_cause": "PRC",
+    "evidence": "Đổi ID trên Car track 20032 tại frame 7–8 xảy ra ngay sau khoảng đứt dữ liệu frame 5, không rõ điểm,  -> lỗi quy trình/đứt dữ liệu (PRC)."
+  },
+  {
+    "ep": "02-size-L1133-3",
+    "root_cause": "LBL",
+    "evidence": "Lỗi kích thước trên Bus track 1133 tại frame 3–12 (10 frame), không rõ điểm, ; v1 cùng báo=False, kích thước nhãn biến đổi/lệch chuẩn."
+  },
+  {
+    "ep": "04-size-L1416-58",
+    "root_cause": "LBL",
+    "evidence": "Lỗi kích thước trên Bus track 1416 tại frame 58–59 (2 frame), không rõ điểm, ; v1 cùng báo=False, kích thước nhãn biến đổi/lệch chuẩn."
+  },
+  {
+    "ep": "03-id-L1329-47",
+    "root_cause": "LBL",
+    "evidence": "Đổi ID trên Car track 1329 tại frame 47–47 xuất hiện ở cả v1 và v2 (không rõ điểm, ) -> nghi lỗi tráo/đứt ID nhãn (LBL)."
+  },
+  {
+    "ep": "01-yaw-L1401-55",
+    "root_cause": "LBL",
+    "evidence": "Lỗi yaw trên Pedestrian track 1401 tại frame 55–58 (3 frame), không rõ điểm, ; v1 cũng báo=False, nhãn lật hướng ~180°."
+  },
+  {
+    "ep": "03-id-L1353-47",
+    "root_cause": "MDL",
+    "evidence": "V2 đổi ID trên Car track 1353 tại frame 47–47 dù vật đủ điểm (không rõ điểm, ) và không sát khoảng đứt -> lỗi tracker v2 (MDL)."
+  },
+  {
+    "ep": "03-id-L1131-8",
+    "root_cause": "MDL",
+    "evidence": "V2 đổi ID trên Car track 1131 tại frame 8–8 dù vật đủ điểm (không rõ điểm, ) và không sát khoảng đứt -> lỗi tracker v2 (MDL)."
+  },
+  {
+    "ep": "05-size-L1415-29",
+    "root_cause": "LBL",
+    "evidence": "Lỗi kích thước trên Bus track 1415 tại frame 29–29 (1 frame), không rõ điểm, ; v1 cùng báo=False, kích thước nhãn biến đổi/lệch chuẩn."
+  },
+  {
+    "ep": "02-id-L1298-37",
+    "root_cause": "MDL",
+    "evidence": "V2 đổi ID trên Pedestrian track 1298 tại frame 37–37 dù vật đủ điểm (không rõ điểm, ) và không sát khoảng đứt -> lỗi tracker v2 (MDL)."
+  },
+  {
+    "ep": "03-id-L1346-47",
+    "root_cause": "MDL",
+    "evidence": "V2 đổi ID trên Car track 1346 tại frame 47–47 dù vật đủ điểm (không rõ điểm, ) và không sát khoảng đứt -> lỗi tracker v2 (MDL)."
+  },
+  {
+    "ep": "03-id-L1108-5",
+    "root_cause": "PRC",
+    "evidence": "Đổi ID trên Car track 1108 tại frame 5–5 xảy ra ngay sau khoảng đứt dữ liệu frame 5, không rõ điểm,  -> lỗi quy trình/đứt dữ liệu (PRC)."
+  },
+  {
+    "ep": "03-id-L1125-13",
+    "root_cause": "MDL",
+    "evidence": "V2 đổi ID trên Cyclist track 1125 tại frame 13–13 dù vật đủ điểm (không rõ điểm, ) và không sát khoảng đứt -> lỗi tracker v2 (MDL)."
+  },
+  {
+    "ep": "04-id-L1187-20",
+    "root_cause": "LBL",
+    "evidence": "Đổi ID trên Car track 1187 tại frame 20–20 xuất hiện ở cả v1 và v2 (không rõ điểm, ) -> nghi lỗi tráo/đứt ID nhãn (LBL)."
+  },
+  {
+    "ep": "03-id-P20028-8",
+    "root_cause": "MDL",
+    "evidence": "V2 đổi ID trên Car track 20028 tại frame 8–8 dù vật đủ điểm (không rõ điểm, ) và không sát khoảng đứt -> lỗi tracker v2 (MDL)."
+  },
+  {
+    "ep": "04-id-L1361-39",
+    "root_cause": "MDL",
+    "evidence": "V2 đổi ID trên Truck track 1361 tại frame 39–39 dù vật đủ điểm (không rõ điểm, ) và không sát khoảng đứt -> lỗi tracker v2 (MDL)."
+  },
+  {
+    "ep": "02-id-P20021-6",
+    "root_cause": "MDL",
+    "evidence": "V2 đổi ID trên Pedestrian track 20021 tại frame 6–6 dù vật đủ điểm (không rõ điểm, ) và không sát khoảng đứt -> lỗi tracker v2 (MDL)."
+  },
+  {
+    "ep": "05-id-P20265-27",
+    "root_cause": "PRC",
+    "evidence": "Đổi ID trên Truck track 20265 tại frame 27–27 xảy ra ngay sau khoảng đứt dữ liệu frame 26, không rõ điểm,  -> lỗi quy trình/đứt dữ liệu (PRC)."
+  },
+  {
+    "ep": "03-size-L1363-50",
+    "root_cause": "LBL",
+    "evidence": "Lỗi kích thước trên Bus track 1363 tại frame 50–59 (9 frame), không rõ điểm, ; v1 cùng báo=False, kích thước nhãn biến đổi/lệch chuẩn."
+  },
+  {
+    "ep": "02-id-P20075-22",
+    "root_cause": "MDL",
+    "evidence": "V2 đổi ID trên Car track 20075 tại frame 22–22 dù vật đủ điểm (không rõ điểm, ) và không sát khoảng đứt -> lỗi tracker v2 (MDL)."
+  },
+  {
+    "ep": "05-size-L1325-22",
+    "root_cause": "LBL",
+    "evidence": "Lỗi kích thước trên Bus track 1325 tại frame 22–25 (4 frame), không rõ điểm, ; v1 cùng báo=False, kích thước nhãn biến đổi/lệch chuẩn."
+  },
+  {
+    "ep": "03-id-L1329-51",
+    "root_cause": "LBL",
+    "evidence": "Đổi ID trên Car track 1329 tại frame 51–51 xuất hiện ở cả v1 và v2 (không rõ điểm, ) -> nghi lỗi tráo/đứt ID nhãn (LBL)."
+  },
+  {
+    "ep": "02-id-L1177-22",
+    "root_cause": "MDL",
+    "evidence": "V2 đổi ID trên Car track 1177 tại frame 22–22 dù vật đủ điểm (không rõ điểm, ) và không sát khoảng đứt -> lỗi tracker v2 (MDL)."
+  },
+  {
+    "ep": "02-fp-P20261-1",
+    "root_cause": "MDL",
+    "evidence": "Dự đoán dư 20261 (Cyclist) frame 1–3 chỉ có không rõ điểm tại , không khớp vật thật -> lỗi mô hình (MDL)."
+  },
+  {
+    "ep": "01-miss-L1389-46",
+    "root_cause": "MDL",
+    "evidence": "V2 bỏ sót Pedestrian track 1389 frame 46–51 (6 frame) dù có không rõ điểm ở  (v1 bỏ sót=True) -> lỗi mô hình (MDL)."
+  },
+  {
+    "ep": "03-miss-L1363-46",
+    "root_cause": "MDL",
+    "evidence": "V2 bỏ sót Bus track 1363 frame 46–49 (4 frame) dù có không rõ điểm ở  (v1 bỏ sót=True) -> lỗi mô hình (MDL)."
+  },
+  {
+    "ep": "04-miss-L1247-17",
+    "root_cause": "MDL",
+    "evidence": "V2 bỏ sót Car track 1247 frame 17–22 (4 frame) dù có không rõ điểm ở  (v1 bỏ sót=True) -> lỗi mô hình (MDL)."
+  },
+  {
+    "ep": "01-miss-L1364-41",
+    "root_cause": "MDL",
+    "evidence": "V2 bỏ sót Car track 1364 frame 41–45 (5 frame) dù có không rõ điểm ở  (v1 bỏ sót=True) -> lỗi mô hình (MDL)."
+  },
+  {
+    "ep": "03-miss-L1183-17",
+    "root_cause": "MDL",
+    "evidence": "V2 bỏ sót Cyclist track 1183 frame 17–20 (4 frame) dù có không rõ điểm ở  (v1 bỏ sót=False) -> lỗi mô hình (MDL)."
+  },
+  {
+    "ep": "01-miss-L1369-42",
+    "root_cause": "MDL",
+    "evidence": "V2 bỏ sót Cyclist track 1369 frame 42–54 (13 frame) dù có không rõ điểm ở  (v1 bỏ sót=True) -> lỗi mô hình (MDL)."
+  },
+  {
+    "ep": "03-miss-L1334-39",
+    "root_cause": "MDL",
+    "evidence": "V2 bỏ sót Car track 1334 frame 39–50 (11 frame) dù có không rõ điểm ở  (v1 bỏ sót=True) -> lỗi mô hình (MDL)."
+  },
+  {
+    "ep": "05-fp-P20034-7",
+    "root_cause": "MDL",
+    "evidence": "Dự đoán dư 20034 (Car) frame 7–11 chỉ có không rõ điểm tại , không khớp vật thật -> lỗi mô hình (MDL)."
+  },
+  {
+    "ep": "05-miss-L1179-6",
+    "root_cause": "MDL",
+    "evidence": "V2 bỏ sót Cyclist track 1179 frame 6–12 (4 frame) dù có không rõ điểm ở  (v1 bỏ sót=True) -> lỗi mô hình (MDL)."
+  },
+  {
+    "ep": "02-miss-L1142-4",
+    "root_cause": "MDL",
+    "evidence": "V2 bỏ sót Pedestrian track 1142 frame 4–7 (3 frame) dù có không rõ điểm ở  (v1 bỏ sót=True) -> lỗi mô hình (MDL)."
+  },
+  {
+    "ep": "05-miss-L1223-10",
+    "root_cause": "MDL",
+    "evidence": "V2 bỏ sót Car track 1223 frame 10–14 (5 frame) dù có không rõ điểm ở  (v1 bỏ sót=True) -> lỗi mô hình (MDL)."
+  },
+  {
+    "ep": "05-fp-P20027-10",
+    "root_cause": "MDL",
+    "evidence": "Dự đoán dư 20027 (Car) frame 10–14 chỉ có không rõ điểm tại , không khớp vật thật -> lỗi mô hình (MDL)."
+  },
+  {
+    "ep": "01-miss-L1174-7",
+    "root_cause": "MDL",
+    "evidence": "V2 bỏ sót Car track 1174 frame 7–11 (5 frame) dù có không rõ điểm ở  (v1 bỏ sót=True) -> lỗi mô hình (MDL)."
+  },
+  {
+    "ep": "05-miss-L1545-45",
+    "root_cause": "MDL",
+    "evidence": "V2 bỏ sót Car track 1545 frame 45–48 (4 frame) dù có không rõ điểm ở  (v1 bỏ sót=True) -> lỗi mô hình (MDL)."
+  },
+  {
+    "ep": "04-miss-L1201-8",
+    "root_cause": "PRC",
+    "evidence": "Bỏ sót 1201 (Car) frame 8–12 nằm sát khoảng đứt dữ liệu frame 7 (v1 cũng bỏ sót), không rõ điểm."
+  }
+]
