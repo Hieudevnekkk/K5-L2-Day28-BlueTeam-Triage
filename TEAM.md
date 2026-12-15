@@ -7,9 +7,9 @@
 | --- | --- | --- | --- |
 | Nguyễn Hoàn Thiện | 2A202603123 | P2 · Trưởng nhóm, Trưởng phân loại | Dẫn T4, giữ `triage.json`, quyết định cuối ở ca khó, duyệt `fixes.csv` và `decision.md` |
 | Vi Thanh Đức | 2A202603051 | P1 · Trưởng đánh giá | Dẫn T2–T3, giữ `metrics_repro.md` và `slices.md`, tính recall có trọng số |
-| Dương Quang Chung | 2A202603217 | P3 · Trưởng sửa nhãn | Dẫn T5, giữ `fixes.csv`, tìm track nghi lỗi nhãn từ đầu buổi |
+| Nguyễn Minh Hiếu | 2A202603217 | P3 · Trưởng sửa nhãn | Dẫn T5, giữ `fixes.csv`, tìm track nghi lỗi nhãn từ đầu buổi |
 | Phạm Tiến Dũng | 2A202603061 | P4 · Trưởng báo cáo | Dẫn T6, giữ `group_report.md`, `decision.md`, `present.pdf`, viết script cắt lát |
-| Nguyễn Minh Hiếu | 2A202603091 | P5 · Điều phối | Giữ giờ, repo, quyền đọc của coach, tag nộp và bảo mật dữ liệu |
+| Dương Quang Chung | 2A202603091 | P5 · Điều phối | Giữ giờ, repo, quyền đọc của coach, tag nộp và bảo mật dữ liệu |
 
 Vai P1, P3, P4, P5 được chia ngẫu nhiên.
 
