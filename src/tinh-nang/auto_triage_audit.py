@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Cong cu nang cao Day 28 (BlueTeam 024): Quet nhanh loi LBL (0 diem, lat yaw, nhay kich thuoc)
-va loi hoi quy theo class (Cyclist) + khoang dut du lieu (PRC) tren student_pack/.
+va loi hoi quy theo class (Pedestrian) + khoang dut du lieu (PRC) tren student_pack/.
 
 Cach chay (<= 5 dong):
   python src/tinh-nang/auto_triage_audit.py --pack student_pack
@@ -25,7 +25,7 @@ def main():
     t0 = time.perf_counter()
 
     zero_pts, yaw_flips, size_jumps, gap_cnt = 0, 0, 0, 0
-    cyc_v1_tp = cyc_v2_tp = cyc_gt = 0
+    ped_v1_tp = ped_v2_tp = ped_gt = 0
 
     for i in range(1, 6):
         sname = f"sequence_0{i}"
@@ -40,9 +40,9 @@ def main():
             tid, cls, f = int(L["id"][idx]), int(L["cls"][idx]), int(L["frame"][idx])
             by_tid[tid].append(idx)
             if cls == 5:
-                cyc_gt += 1
-                cyc_v1_tp += int(m1[idx] >= 0)
-                cyc_v2_tp += int(m2[idx] >= 0)
+                ped_gt += 1
+                ped_v1_tp += int(m1[idx] >= 0)
+                ped_v2_tp += int(m2[idx] >= 0)
 
         for tid, idxs in by_tid.items():
             zf = [int(L["frame"][k]) for k in idxs if s2["support"].get(("label", int(L["frame"][k]), tid), (99, 0))[0] == 0]
@@ -60,8 +60,8 @@ def main():
 
     dt = time.perf_counter() - t0
     print(f"[AutoTriageAudit] Hoan tat 5 sequence (300 frame) trong {dt:.2f}s:")
-    print(f"  - Hoi quy Cyclist (MDL): v1={cyc_v1_tp}/{cyc_gt} ({cyc_v1_tp/cyc_gt*100:.1f}%) -> v2={cyc_v2_tp}/{cyc_gt} ({cyc_v2_tp/cyc_gt*100:.1f}%)")
-    print(f"  - Khoang dut du lieu (PRC): {gap_cnt} moc dt > 1.5s")
+    print(f"  - Hoi quy Pedestrian (MDL): v1={ped_v1_tp}/{ped_gt} ({ped_v1_tp/ped_gt*100:.1f}%) -> v2={ped_v2_tp}/{ped_gt} ({ped_v2_tp/ped_gt*100:.1f}%)")
+    print(f"  - Khoang dut du lieu (PRC): {gap_cnt} moc dt >= 1.5s")
     print(f"  - Ung vien sua nhan (LBL): {zero_pts} track 0-diem (>=4f), {yaw_flips} ca lat yaw (>135 deg), {size_jumps} track nhay size (>25%)")
 
 
