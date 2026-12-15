@@ -1,19 +1,65 @@
 # Báo cáo tổng hợp nhóm · Day 28 — BlueTeam (Mã nhóm `024`)
 
-## 1. Tóm tắt phát hiện chính
-1. **Tái lập chính xác số công bố (`metrics_repro.md`):** Recall gộp giảm từ `83,4%` (`5683/6816`) xuống `79,8%` (`5438/6816`, `-3,6%`); IDSW tăng từ `49` lên `94` (`+45`). Khi chỉ đếm IDSW liên tiếp (`--consecutive-idsw`), IDSW v2 giảm từ `94` xuống `51` (`43/94 = 45,7%` xảy ra sau gián đoạn).
-2. **Nguyên nhân lớn nhất là lỗi mô hình v2 trên `Pedestrian` (`slices.md`):** Riêng lớp `Pedestrian` giảm từ `84,5%` (`441/522`) xuống `44,3%` (`231/522`, **`-40,2%`**), chiếm **`210/245` (`85,7%`)** tổng số TP bị mất của v2 — tập trung ở vùng gần `<40 m` có `>= 10` điểm LiDAR.
-3. **Phân loại mẫu 40 episode (`sample40.json`, `triage.json`):** Trong 40 episode mẫu cố định theo mã `024`: **`MDL`: 26 (65,0%)**, **`LBL`: 10 (25,0%)**, **`PRC`: 4 (10,0%)**, **`SNS`: 0 (0,0%)** *(lưu ý: trong toàn bộ 6816 GT vẫn có 1068 hộp `<10` điểm với Recall `21,9%` phản ánh giới hạn `SNS`/`LBL` nền)*. `16/40` mã là mã tạm: số đo vẫn còn khớp một giả thuyết khác (chủ yếu `SNS` do ít điểm), đã ghi phép đo phân biệt trong `evidence`.
-4. **Sửa nhãn trung thực (`fixes.csv`, tag `fixes-d28`):** Thực hiện đúng **30 thao tác** dựa trên bằng chứng LiDAR (không sửa theo dự đoán v2): `12` lệnh `delete_label` (hộp nhãn `0` điểm LiDAR liên tiếp ≥ 4 frame), `10` lệnh `set_yaw` (nhãn lật ngược > 135° so với trung vị track), `8` lệnh `set_size` (nhãn nhảy kích thước > 25% giữa các frame).
+Một trang. Chỉ ghi số tổng hợp.
 
-## 2. Recall có trọng số theo Class (An toàn VRU)
-- **Bộ trọng số chọn (giữ cố định cho cả v1 và v2):** `Cyclist = 3,0`, `Pedestrian = 3,0` (nhóm người dễ tổn thương — VRU), `Truck = 1,5`, `Bus = 1,5` (xe cỡ lớn rủi ro va chạm cao), `Car = 1,0` (mốc chuẩn).
-- **Tử số & mẫu số có trọng số:**
-  - **v1:** `8942.5 / 10688.5` = **`83.66%`** (so với Recall thường `83,4%`)
-  - **v2:** `8249.5 / 10688.5` = **`77.18%`** (so với Recall thường `79,8%`)
-  - **Mức suy giảm có trọng số:** **`-6.48%`** (nặng hơn gần gấp đôi mức giảm `-3,6%` của Recall thường vì trọng số cao đặt vào `Pedestrian`).
-- **IDSW (báo tách riêng):** v1 = `49` → v2 = `94` (`+91,8%`; `51` ca liên tiếp và `43` ca sau gián đoạn).
+## Kết luận ngắn
 
-## 3. Giới hạn khi quy phần suy giảm Recall & Khuyến nghị
-- **Giới hạn:** Không có nhãn chuẩn tuyệt đối (Gold) trong `student_pack`; tỷ lệ `MDL/LBL/PRC` suy ra từ mẫu `40/1009` episode không thể cộng tuyến tính để quy chính xác 100% từng phần trăm suy giảm Recall mà chỉ dùng để xếp hạng ưu tiên xử lý.
-- **Quyết định (`ket-qua/decision.md`):** **`Rework` (Không phát hành v2)**. Yêu cầu đội mô hình khắc phục hồi quy `Pedestrian` (`44,3% → >= 84%`) và tối ưu liên kết tracker qua gián đoạn (`IDSW <= 50`), đồng thời cập nhật bộ nhãn sạch sau `fixes.csv` trước khi kiểm định lại.
+Recall gộp giảm từ 83,4% (v1) xuống 79,8% (v2); 210/245 hộp bị mất thuộc class Pedestrian, nên phần lớn mức giảm nghiêng về lỗi mô hình. Đề xuất **Rework** v2; bộ nhãn cũng cần kiểm lại vì mới sửa ở sequence_01.
+
+## Suy giảm recall và phân loại nguyên nhân
+
+Recall gộp v1 = 83,4% (5683/6816), v2 = 79,8% (5438/6816), chênh −3,6 điểm phần trăm. Precision 96,8% → 95,9%.
+
+| Nguyên nhân | Số episode trong mẫu v2 | Số đã phân loại dùng làm mẫu số |
+| --- | --- | --- |
+| MDL | 26 | 40 |
+| LBL | 10 | 40 |
+| PRC | 4 | 40 |
+| SNS | 0 | 40 |
+
+16/40 mã là mã tạm: số đo còn khớp một giả thuyết khác (chủ yếu SNS do ít điểm), phép đo phân biệt ghi trong `evidence`.
+
+**Thời gian và khoảng đứt:** gần khoảng đứt (frame g−2…g+1, cùng cửa sổ `near_gap` của evalkit) recall 89,9% (968/1077) → 85,7% (923/1077); các frame khác 82,2% (4715/5739) → 78,7% (4515/5739). Vùng gần khoảng đứt chiếm 15,8% hộp nhãn và 18,4% (45/245) số hộp mất: chênh nhỏ, chưa đủ để quy mức giảm cho PRC.
+
+Các lát tạo lại được bằng `python src/cat_lat.py`.
+
+## Căn cứ sửa nhãn
+
+Cả 30 thao tác nằm ở sequence_01.
+
+| Thao tác trong `fixes.csv` | Lý do | Phép đo đã kiểm |
+| --- | --- | --- |
+| 1–12 `delete_label` | Hộp nhãn không có điểm LiDAR đỡ | 80 hộp bị xóa, 79 hộp có 0 điểm, 1 hộp có 1 điểm |
+| 13–22 `set_yaw` | Hướng lật so với trung vị track | Lệch 154–179°; hộp có 6–160 điểm. Căn cứ là tính nhất quán theo track, chưa đo hướng trực tiếp từ điểm |
+| 23–30 `set_size` | Kích thước nhảy trong cùng track | 8 track, 131 hộp; tỉ lệ lớn nhất/nhỏ nhất 1,26–3,53 |
+
+Phần chất lượng nhãn khôi phục: chờ coach trả kết quả.
+
+## Phát hiện
+
+| # | Nguyên nhân gốc | Bằng chứng (số) | Khuyến nghị | Ưu tiên |
+| --- | --- | --- | --- | --- |
+| 1 | MDL: v2 bỏ sót Pedestrian | 84,5% (441/522) → 44,3% (231/522); 210/245 hộp mất; ở 10–20 m còn 18,6% (22/118) | Đội mô hình kiểm dữ liệu huấn luyện và ngưỡng của class 5 giữa v1 và v2, sửa rồi đo lại | P0 |
+| 2 | LBL: hộp nhãn không có điểm | 649 hộp 0 điểm, recall thấp ở cả hai bản (7,1% → 6,9%); sau sửa còn 558 hộp ở sequence_03–05 | Kiểm lại nhãn sequence_03–05 trên BEV trước khi dùng để đánh giá lần sau | P1 |
+| 3 | Đổi ID (MDL là chính, có PRC) | IDSW 49 → 94; chỉ tính frame liền kề 27 → 51; 18 episode `id` trong mẫu: MDL 11, LBL 4, PRC 3 | Đội mô hình sửa khâu nối ID của tracker; đo riêng IDSW quanh khoảng đứt | P1 |
+
+## Recall có trọng số theo class
+
+Cyclist = 3, Pedestrian = 3 (người dễ bị tổn thương), Truck = 1,5, Bus = 1,5, Car = 1. Cùng bộ trọng số cho v1 và v2.
+
+| Phiên bản | Tổng trọng số hộp nhãn đã khớp | Tổng trọng số mọi hộp nhãn | Recall có trọng số |
+| --- | --- | --- | --- |
+| v1 | 8942,5 | 10688,5 | 83,66% |
+| v2 | 8249,5 | 10688,5 | 77,18% |
+
+Mức giảm có trọng số là −6,48 điểm phần trăm, so với −3,6 của recall thường. Thử bộ khác (class 4–5 = 2, còn lại = 1) giảm −5,42 điểm: cùng chiều. IDSW báo riêng: 49 → 94.
+
+## Giới hạn
+
+- Không có nhãn chuẩn. Mẫu 40/1009 episode ưu tiên một số loại lỗi và chỉ lấy từ v2, nên không cộng tuyến tính được thành phần trăm recall theo nguyên nhân.
+- Mẫu không có SNS không có nghĩa là không có lỗi cảm biến: 1068 hộp dưới 10 điểm có recall khoảng 22% ở cả hai bản.
+- Tên class (5 = Pedestrian…) lấy từ hướng dẫn cuboid Ngày 24, không có trong gói dữ liệu; đã đối chiếu kích thước hộp trung vị (class 4: 2,3 × 0,8 × 1,4 m; class 5: 0,8 × 0,8 × 1,7 m).
+
+## Quyết định: Rework v2
+
+Điều kiện kiểm định lại: recall Pedestrian ≥ 84,0% mà không làm giảm Car và Cyclist; IDSW ≤ 50; đo trên nhãn đã áp dụng `fixes.csv` và đã kiểm lại sequence_02–05. Chi tiết trong `ket-qua/decision.md`.
