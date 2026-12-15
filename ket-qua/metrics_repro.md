@@ -27,4 +27,4 @@ Chạy `python -m evalkit --metrics all --v1` và `python -m evalkit --metrics a
 | --- | --- | ---: | ---: | ---: | ---: | --- |
 | Mặc định (`IoU >= 0.3`, mọi IDSW) | `5438/6816` | 79,8% | 95,9% | **94** | 225 | Khớp báo cáo đội mô hình |
 | Nâng ngưỡng (`IoU >= 0.5`) | `5359/6816` | 78,6% | 94,5% | 92 | 233 | Mất thêm `79` TP (`-1,2%`) do hộp lệch hình học ở biên IoU `0,3–0,5` |
-| Chỉ đếm liên tiếp (`--consecutive-idsw`) | `5438/6816` | 79,8% | 95,9% | **51** | 225 | **Giảm `43/94` (`45,7%`) ca IDSW**, chứng tỏ gần nửa số ca đổi ID xảy ra sau khoảng gián đoạn/che khuất hoặc đứt dữ liệu |
+| Chỉ đếm liên tiếp (`--consecutive-idsw`) | `5438/6816` | 79,8% | 95,9% | **51** | 225 | **Giảm `43/94` (`45,7%`) ca IDSW**, chứng tỏ gần nửa số ca đổi ID xảy ra sau khi track mất khớp ít nhất 1 frame; chỉ `5/94` ca đi qua khoảng đứt dữ liệu |
