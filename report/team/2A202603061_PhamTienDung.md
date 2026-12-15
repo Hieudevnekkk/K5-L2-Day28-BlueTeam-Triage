@@ -8,8 +8,6 @@
 - Chặng chuẩn bị: đặt `student_pack` vào repo và kiểm gói bằng `check_setup.py` (kết quả “Sẵn sàng.”).
 - Chặng báo cáo (T6): bổ sung `report/team/group_report.md` (phát hiện, căn cứ sửa nhãn, khoảng đứt), `ket-qua/decision.md` (quyết định cho từng bộ nhãn) và cập nhật `ket-qua/present.pdf`.
 - Script cắt lát: `src/cat_lat.py`, tính recall v1/v2 theo class, khoảng cách, số điểm LiDAR, frame, khoảng đứt và recall có trọng số.
-- Công cụ AI (Claude Code): hỗ trợ viết script, soạn các tệp trên và chạy các phép kiểm tổng hợp.
-
 ## Kiểm chứng và điều đã học
 
 - **Kết quả đã kiểm:** recall gộp đo lại khớp số công bố, v1 83,4% (5683/6816) và v2 79,8% (5438/6816); cả 30 thao tác sửa nhãn đều nằm ở sequence_01.
