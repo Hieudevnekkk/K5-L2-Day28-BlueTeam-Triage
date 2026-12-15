@@ -850,7 +850,8 @@ heatCv.onclick = ev => { const e = heatHit(ev); if (e) openEp(e.ep); };
 $("#btnCode").onclick = () => { const c = $("#code").value; if (!/^[A-Za-z0-9_-]{2,24}$/.test(c.trim())) { alert("Mã nhóm cần 2–24 chữ không dấu, số, dấu - hoặc _."); return; } setCode(c); showTab("sample"); };
 $("#code").onkeydown = ev => { if (ev.key === "Enter") $("#btnCode").click(); };
 renderReport();
-setCode(localStorage.getItem("d28:last") || "");
+const lastCode = localStorage.getItem("d28:last");
+setCode(!lastCode || lastCode === "BLUETEAM" ? "024" : lastCode);
 window.D28_APP = {fnv1a, sampleEps, fixErrors, checkFixRows};   // để kiểm thử trong console
 </script>
 </body>
