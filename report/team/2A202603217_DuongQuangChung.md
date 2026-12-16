@@ -35,7 +35,7 @@ Em so sánh số điểm LiDAR trong hộp ở các frame bị bỏ sót với t
 
 ### 2. Vì sao dùng episode thay cho từng frame lỗi?
 
-Em nhóm 40 mục trong [kết quả phân loại](../../ket-qua/triage.json) theo loại lỗi, rồi cộng số frame ghi ngay sau tên lớp trong phần bằng chứng của mỗi mục.
+Em dùng `evalkit` tạo lại mẫu nhóm `024` từ 1.009 episode của v2. Cả 40 mã và thứ tự đều khớp với [mẫu đã nộp](../../ket-qua/sample40.json). Em nhóm theo loại lỗi và cộng trường `n_frames` của từng episode để kiểm tra lại số frame trong phần bằng chứng.
 
 | Loại lỗi | Số episode | Tổng số frame ghi nhận trong các episode |
 | --- | ---: | ---: |
@@ -50,4 +50,4 @@ Em chưa chắc mức giảm recall của người đi bộ chủ yếu do mô h
 
 ## Phạm vi kiểm chứng
 
-AI hỗ trợ biên tập và tạo lệnh thống kê cục bộ để đối chiếu số liệu tổng hợp. Các phép kiểm trong báo cáo dựa trên tệp kết quả của nhóm, gồm đếm thao tác theo loại, cộng số frame theo loại lỗi và tính lại chênh lệch từ tử số, mẫu số. Chưa chạy lại trên dữ liệu gốc hoặc đo hiệu quả sau sửa nhãn trong lần hoàn thiện báo cáo này.
+AI hỗ trợ biên tập và tạo lệnh thống kê cục bộ để đối chiếu số liệu tổng hợp. Các phép kiểm trong báo cáo dựa trên tệp kết quả của nhóm, gồm đếm thao tác theo loại, cộng số frame theo loại lỗi và tính lại chênh lệch từ tử số, mẫu số. Sau khi `python check_setup.py` báo sẵn sàng, em đối chiếu kết quả chạy lại `python -m evalkit --metrics all` cho v2 và thêm `--v1` cho v1. Recall gộp (83,4% → 79,8%) và IDSW (49 → 94) khớp bảng nhóm. Công cụ `auto_triage_audit.py` cũng cho đúng hai số đếm 441/522 và 231/522 trên lớp người đi bộ. Các kết quả này được đo trên nhãn gốc. Hiệu quả sau khi áp dụng `fixes.csv` vẫn cần được đo riêng.
